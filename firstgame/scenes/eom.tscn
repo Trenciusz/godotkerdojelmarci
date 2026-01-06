@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cppd6tmc4kpcg"]
+
+[ext_resource type="Script" uid="uid://huwtosmba6hh" path="res://scripts/eom.gd" id="1_lyt8s"]
+
+[node name="eom" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_lyt8s")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
